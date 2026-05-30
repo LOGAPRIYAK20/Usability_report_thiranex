@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaTrack — Usability Testing Report</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111210;
+    --ink2: #3a3a36;
+    --ink3: #71706a;
+    --ink4: #b0afa8;
+    --paper: #f8f6f1;
+    --paper2: #f0ede4;
+    --paper3: #e6e2d6;
+    --accent: #2d6a4f;
+    --accent2: #52b788;
+    --warn: #c77d0e;
+    --warn-bg: #fdf3dc;
+    --danger: #b5281c;
+    --danger-bg: #faecea;
+    --info: #1a5276;
+    --info-bg: #e8f0f7;
+    --border: #d8d4c8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  /* HEADER */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 56px 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.07);
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    right: 20px; top: 40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.1);
+  }
+  .doc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 400;
+    margin-bottom: 8px;
+    max-width: 640px;
+  }
+  .masthead h1 em { font-style: italic; color: var(--accent2); }
+  .masthead-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,.5);
+    margin-top: 12px;
+    font-weight: 300;
+  }
+  .masthead-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item { }
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+    margin-bottom: 3px;
+  }
+  .meta-value { font-size: 13px; color: rgba(255,255,255,.75); font-weight: 500; }
+
+  /* NAV */
+  .sticky-nav {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 64px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    padding: 14px 20px;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all .15s;
+  }
+  .nav-link:hover { color: var(--ink); border-color: var(--border); }
+  .nav-link.active { color: var(--accent); border-color: var(--accent); }
+
+  /* LAYOUT */
+  .body-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 64px;
+  }
+  .section { margin-bottom: 64px; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .section-sub { font-size: 14px; color: var(--ink3); margin-bottom: 28px; max-width: 600px; }
+  hr.rule { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* CARDS */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .metric-card {
+    background: var(--paper2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .metric-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .metric-label { font-size: 12px; color: var(--ink3); }
+  .metric-note { font-size: 11px; color: var(--ink4); margin-top: 6px; font-family: 'DM Mono', monospace; }
+  .good .metric-num { color: var(--accent); }
+  .warn .metric-num { color: var(--warn); }
+  .bad .metric-num { color: var(--danger); }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 24px; }
+  th {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 500;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--paper3); vertical-align: top; color: var(--ink2); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--paper2); }
+
+  /* BADGES */
+  .badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    font-family: 'DM Mono', monospace;
+  }
+  .b-green { background: #e3f5ec; color: #1a5c38; }
+  .b-amber { background: var(--warn-bg); color: #7a4e08; }
+  .b-red { background: var(--danger-bg); color: #8b1e14; }
+  .b-blue { background: var(--info-bg); color: #1a3f5c; }
+  .b-gray { background: var(--paper3); color: var(--ink3); }
+
+  /* SEVERITY CHIPS */
+  .sev { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-family: 'DM Mono', monospace; }
+  .sev-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .s1 .sev-dot { background: var(--danger); }
+  .s2 .sev-dot { background: var(--warn); }
+  .s3 .sev-dot { background: #4a90c4; }
+
+  /* OBSERVATIONS */
+  .obs-list { list-style: none; }
+  .obs-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--paper3);
+  }
+  .obs-item:last-child { border-bottom: none; }
+  .obs-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink4);
+    min-width: 28px;
+    margin-top: 2px;
+  }
+  .obs-content {}
+  .obs-task { font-size: 12px; color: var(--ink3); margin-bottom: 3px; }
+  .obs-text { font-size: 14px; color: var(--ink2); line-height: 1.55; }
+
+  /* QUOTE */
+  .quote-block {
+    border-left: 3px solid var(--accent2);
+    padding: 12px 20px;
+    margin: 16px 0;
+    background: var(--paper2);
+    border-radius: 0 8px 8px 0;
+  }
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .quote-attr { font-size: 11px; color: var(--ink4); font-family: 'DM Mono', monospace; }
+
+  /* FINDINGS */
+  .finding {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .finding-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 24px;
+    cursor: pointer;
+    user-select: none;
+    background: #fff;
+    transition: background .1s;
+  }
+  .finding-header:hover { background: var(--paper2); }
+  .finding-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink4);
+    min-width: 24px;
+    margin-top: 3px;
+  }
+  .finding-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .finding-summary { font-size: 13px; color: var(--ink3); }
+  .finding-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .finding-toggle {
+    margin-left: auto;
+    font-size: 18px;
+    color: var(--ink4);
+    transition: transform .2s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .finding.open .finding-toggle { transform: rotate(45deg); }
+  .finding-body {
+    display: none;
+    padding: 0 24px 20px;
+    background: var(--paper2);
+    border-top: 1px solid var(--border);
+  }
+  .finding.open .finding-body { display: block; }
+  .fb-section { margin-top: 16px; }
+  .fb-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); margin-bottom: 6px; }
+  .fb-text { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+
+  /* RECOMMENDATION CARDS */
+  .rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .rec-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .rec-top {
+    padding: 16px 20px 12px;
+    border-bottom: 1px solid var(--paper3);
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .rec-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .rec-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+  .rec-finding { font-size: 11px; color: var(--ink3); font-family: 'DM Mono', monospace; }
+  .rec-body { padding: 14px 20px; }
+  .rec-body p { font-size: 13px; color: var(--ink2); line-height: 1.55; margin-bottom: 8px; }
+  .rec-effort { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  .effort-label { font-size: 11px; color: var(--ink4); font-family: 'DM Mono', monospace; }
+  .effort-bar { display: flex; gap: 3px; }
+  .effort-pip { width: 12px; height: 6px; border-radius: 2px; background: var(--paper3); }
+  .effort-pip.filled { background: var(--accent2); }
+
+  /* CHART — bar */
+  .bar-chart { margin: 24px 0; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-label { font-size: 12px; color: var(--ink3); min-width: 140px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; background: var(--paper3); border-radius: 4px; height: 14px; position: relative; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width .6s cubic-bezier(.16,1,.3,1); }
+  .bar-value { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--ink3); min-width: 36px; }
+
+  /* RADAR fake */
+  .radar-wrap { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .radar-legend { flex: 1; min-width: 180px; }
+  .rl-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .rl-label { font-size: 13px; color: var(--ink2); }
+  .rl-score { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--ink); margin-left: auto; font-weight: 500; }
+
+  /* SUS */
+  .sus-score { font-family: 'DM Serif Display', serif; font-size: 72px; line-height: 1; }
+  .sus-grade { font-family: 'DM Mono', monospace; font-size: 13px; }
+  .sus-scale {
+    display: flex;
+    margin-top: 16px;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 12px;
+  }
+  .sus-seg { flex: 1; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 20px; }
+  .tl-dot { position: absolute; left: -24px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent2); background: var(--paper); }
+  .tl-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink4); margin-bottom: 3px; }
+  .tl-title { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+  .tl-desc { font-size: 13px; color: var(--ink3); }
+
+  /* PRIORITY MATRIX */
+  .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .matrix-quad {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    background: #fff;
+  }
+  .mq-title { font-size: 11px; font-family: 'DM Mono', monospace; color: var(--ink3); margin-bottom: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .mq-item { font-size: 13px; color: var(--ink2); padding: 4px 0; display: flex; align-items: flex-start; gap: 6px; }
+  .mq-item::before { content: '—'; color: var(--ink4); flex-shrink: 0; }
+
+  /* PRINT */
+  @media print {
+    .sticky-nav { display: none; }
+    .finding-body { display: block !important; }
+  }
+
+  @media (max-width: 700px) {
+    .masthead { padding: 36px 24px; }
+    .masthead h1 { font-size: 30px; }
+    .body-wrap { padding: 36px 24px; }
+    .sticky-nav { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="doc-label">Usability Research · AquaTrack v0.9 Beta</div>
+  <h1>Usability Testing <em>&</em> Analysis Report</h1>
+  <p class="masthead-sub">Moderated remote & in-person sessions — 5 participants — Task-based evaluation</p>
+  <div class="masthead-meta">
+    <div class="meta-item"><div class="meta-label">Report date</div><div class="meta-value">28 May 2026</div></div>
+    <div class="meta-item"><div class="meta-label">Product</div><div class="meta-value">AquaTrack Mobile (iOS & Android)</div></div>
+    <div class="meta-item"><div class="meta-label">Participants</div><div class="meta-value">5 users · 3 profiles</div></div>
+    <div class="meta-item"><div class="meta-label">Method</div><div class="meta-value">Moderated think-aloud</div></div>
+    <div class="meta-item"><div class="meta-label">SUS score</div><div class="meta-value">67.5 / 100</div></div>
+  </div>
+</div>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <a href="#plan" class="nav-link active">Test plan</a>
+  <a href="#participants" class="nav-link">Participants</a>
+  <a href="#sessions" class="nav-link">Sessions</a>
+  <a href="#metrics" class="nav-link">Metrics</a>
+  <a href="#findings" class="nav-link">Findings</a>
+  <a href="#recommendations" class="nav-link">Recommendations</a>
+  <a href="#roadmap" class="nav-link">Roadmap</a>
+</nav>
+
+<div class="body-wrap">
+
+  <!-- ─── SECTION 1: TEST PLAN ─── -->
+  <section class="section" id="plan">
+    <div class="section-label">01 · Test Plan</div>
+    <div class="section-title">Methodology & Scenarios</div>
+    <p class="section-sub">A moderated think-aloud study conducted across 60-minute sessions. Users verbalized thoughts while completing realistic tasks on an interactive Figma prototype of AquaTrack v0.9.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Study type</div>
+        <div style="font-weight:500;margin-bottom:4px">Moderated Think-Aloud</div>
+        <p style="font-size:13px;color:var(--ink3)">Users narrate their actions and thoughts in real time while a facilitator observes without guiding.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Tools used</div>
+        <div style="font-weight:500;margin-bottom:4px">Figma Prototype + Zoom</div>
+        <p style="font-size:13px;color:var(--ink3)">Sessions recorded with user consent. Screen + camera capture. Notes in structured observation sheet.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Duration</div>
+        <div style="font-weight:500;margin-bottom:4px">60 min per session</div>
+        <p style="font-size:13px;color:var(--ink3)">10 min intro + consent · 40 min tasks · 10 min debrief SUS survey.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Metrics collected</div>
+        <div style="font-weight:500;margin-bottom:4px">Task success, time-on-task, errors, SUS</div>
+        <p style="font-size:13px;color:var(--ink3)">Quantitative + qualitative observations. Error severity rated 1–3.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:16px">Task scenarios</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Scenario</th>
+          <th>Task given to user</th>
+          <th>Success criterion</th>
+          <th>Time target</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-gray">T1</span></td>
+          <td><strong>Onboarding</strong></td>
+          <td>Create an account and set up your first fish tank profile.</td>
+          <td>Tank profile saved with ≥1 fish added</td>
+          <td>≤ 3 min</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-gray">T2</span></td>
+          <td><strong>Species ID</strong></td>
+          <td>You've found an unfamiliar fish in your pond. Use the app to identify it from a photo.</td>
+          <td>Result card viewed; species name seen</td>
+          <td>≤ 90 sec</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-gray">T3</span></td>
+          <td><strong>Health log</strong></td>
+          <td>One of your fish looks pale and isn't eating. Log this observation.</td>
+          <td>Observation saved with ≥2 symptom tags</td>
+          <td>≤ 2 min</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-gray">T4</span></td>
+          <td><strong>Alerts</strong></td>
+          <td>You've received a health alert. Find it and take the recommended action.</td>
+          <td>Alert opened; action tapped or dismissed</td>
+          <td>≤ 60 sec</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-gray">T5</span></td>
+          <td><strong>Export data</strong></td>
+          <td>Your vet wants to see last month's health logs. Share them.</td>
+          <td>Export or share screen reached</td>
+          <td>≤ 2 min</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="background:var(--info-bg);border-color:#c5d8ea">
+      <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--info);margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Moderator protocol</div>
+      <p style="font-size:13px;color:var(--ink2);line-height:1.6">Facilitator used a neutral prompt script. When a user was stuck for &gt;90 seconds, the prompt was: <em>"What would you try next?"</em> — never directive hints. Sessions were paused between tasks to capture fresh ratings. A structured observation sheet captured: action taken, error type, facial/verbal cue, timestamp.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 2: PARTICIPANTS ─── -->
+  <section class="section" id="participants">
+    <div class="section-label">02 · Participants</div>
+    <div class="section-title">Recruitment & Profiles</div>
+    <p class="section-sub">Recruited to match the three primary personas identified in the prior research phase. Screened for relevant domain experience and basic smartphone literacy.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Profile</th>
+          <th>Age</th>
+          <th>Background</th>
+          <th>Tech comfort</th>
+          <th>Device</th>
+          <th>Session type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge b-blue">P1</span></td>
+          <td><strong>Logapriya K.</strong></td>
+          <td>23</td>
+          <td>Aquaculture researcher, lab setting</td>
+          <td><span class="badge b-green">5 / 5</span></td>
+          <td>Android (Samsung)</td>
+          <td>Remote (Zoom)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-blue">P2</span></td>
+          <td><strong>Ravi P.</strong></td>
+          <td>41</td>
+          <td>Fish pond farmer, rural field</td>
+          <td><span class="badge b-amber">3 / 5</span></td>
+          <td>Android (Redmi)</td>
+          <td>In-person</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-blue">P3</span></td>
+          <td><strong>Meera S.</strong></td>
+          <td>30</td>
+          <td>Home aquarium hobbyist</td>
+          <td><span class="badge b-green">5 / 5</span></td>
+          <td>iOS (iPhone 14)</td>
+          <td>Remote (Zoom)</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-blue">P4</span></td>
+          <td><strong>Dinesh M.</strong></td>
+          <td>52</td>
+          <td>Commercial fish farm owner</td>
+          <td><span class="badge b-red">2 / 5</span></td>
+          <td>Android (Realme)</td>
+          <td>In-person</td>
+        </tr>
+        <tr>
+          <td><span class="badge b-blue">P5</span></td>
+          <td><strong>Aarthi R.</strong></td>
+          <td>27</td>
+          <td>Marine biology student</td>
+          <td><span class="badge b-green">4 / 5</span></td>
+          <td>iOS (iPhone 13)</td>
+          <td>Remote (Zoom)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="background:var(--warn-bg);border-color:#e6c87a">
+      <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--warn);margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em">Recruitment note</div>
+      <p style="font-size:13px;color:var(--ink2)">P4 (Dinesh) joined as a late addition to ensure representation of lower-tech users — the segment most at risk of abandonment. His sessions yielded the highest density of critical usability errors.</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 3: SESSIONS ─── -->
+  <section class="section" id="sessions">
+    <div class="section-label">03 · Session Observations</div>
+    <div class="section-title">Task-by-Task Notes</div>
+    <p class="section-sub">Key verbatim observations recorded during sessions. Quoted directly from moderator notes and session transcripts.</p>
+
+    <!-- T2 -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="badge b-gray">T2</span>
+        <span style="font-size:14px;font-weight:500">Species identification</span>
+        <span style="font-size:12px;color:var(--ink3);margin-left:auto">Avg. time: 2 min 14 sec (target: 90 sec)</span>
+      </div>
+      <ul class="obs-list">
+        <li class="obs-item"><span class="obs-num">P1</span><div class="obs-content"><div class="obs-task">After capture — expected immediate result</div><div class="obs-text">"I took the photo but nothing happened. I didn't realise I had to tap 'Analyse' separately. I thought the scan was automatic."</div></div></li>
+        <li class="obs-item"><span class="obs-num">P2</span><div class="obs-content"><div class="obs-task">Camera button location</div><div class="obs-text">Tapped the search icon first, then settings. Found the camera icon after 42 seconds. "I thought this fish symbol was the camera."</div></div></li>
+        <li class="obs-item"><span class="obs-num">P4</span><div class="obs-content"><div class="obs-task">Result confidence display</div><div class="obs-text">"87% — what does this mean? Is 87 good? It should say 'likely' or 'confirmed' in words." Eventually abandoned the result and re-scanned.</div></div></li>
+      </ul>
+    </div>
+
+    <!-- T3 -->
+    <div class="card" style="margin-bottom:10px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="badge b-gray">T3</span>
+        <span style="font-size:14px;font-weight:500">Health log entry</span>
+        <span style="font-size:12px;color:var(--ink3);margin-left:auto">Avg. time: 3 min 08 sec (target: 2 min)</span>
+      </div>
+      <ul class="obs-list">
+        <li class="obs-item"><span class="obs-num">P2</span><div class="obs-content"><div class="obs-task">Finding the log entry point</div><div class="obs-text">Navigated to the fish profile first — expected to log from there. "My fish is here, so the log button should be here too." The FAB on the home screen was not discovered until prompted.</div></div></li>
+        <li class="obs-item"><span class="obs-num">P4</span><div class="obs-content"><div class="obs-task">Symptom tag labels</div><div class="obs-text">"Lethargy — what is lethargy? I know my fish is slow. Use simple words." Scrolled past relevant tags because the terminology was clinical.</div></div></li>
+        <li class="obs-item"><span class="obs-num">P5</span><div class="obs-content"><div class="obs-task">AI suggestion timing</div><div class="obs-text">"Oh, the suggestion came after saving? I expected it to update as I selected tags, like a live diagnosis. This flow feels backwards."</div></div></li>
+      </ul>
+    </div>
+
+    <!-- T5 -->
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+        <span class="badge b-gray">T5</span>
+        <span style="font-size:14px;font-weight:500">Data export</span>
+        <span style="font-size:12px;color:var(--ink3);margin-left:auto">Avg. time: 4 min 41 sec (target: 2 min)</span>
+      </div>
+      <ul class="obs-list">
+        <li class="obs-item"><span class="obs-num">P1</span><div class="obs-content"><div class="obs-task">Export buried in settings</div><div class="obs-text">"I looked everywhere on the logs screen. It took me three tries to find export — it's in the settings submenu, which I never open."</div></div></li>
+        <li class="obs-item"><span class="obs-num">P3</span><div class="obs-content"><div class="obs-task">Export format options</div><div class="obs-text">"I see CSV and PDF. My vet doesn't use CSV. I'd want to share directly to WhatsApp. This step should be one button: 'Send to vet'."</div></div></li>
+        <li class="obs-item"><span class="obs-num">P4</span><div class="obs-content"><div class="obs-task">Complete task failure</div><div class="obs-text">Could not locate export at all. Session timed out at 7 minutes. "I give up. My son will do this for me."</div></div></li>
+      </ul>
+    </div>
+
+    <div class="quote-block">
+      <div class="quote-text">"The idea is excellent — I would use this every day. But right now it feels like it was designed for someone who already knows how it works."</div>
+      <div class="quote-attr">— P2, Ravi (farmer, 41) · post-session debrief</div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 4: METRICS ─── -->
+  <section class="section" id="metrics">
+    <div class="section-label">04 · Metrics & Measurement</div>
+    <div class="section-title">Quantitative Results</div>
+    <p class="section-sub">Task success rates, time-on-task, error counts, and SUS score aggregated across all five participants.</p>
+
+    <!-- Task success -->
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:16px">Task success rates</h3>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">T1 · Onboarding</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent2)"></div></div>
+        <div class="bar-value">100%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">T2 · Species ID</div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%;background:var(--accent2)"></div></div>
+        <div class="bar-value">80%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">T3 · Health log</div>
+        <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--warn)"></div></div>
+        <div class="bar-value">60%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">T4 · Alerts</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--accent2)"></div></div>
+        <div class="bar-value">100%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">T5 · Export data</div>
+        <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--danger)"></div></div>
+        <div class="bar-value">40%</div>
+      </div>
+    </div>
+
+    <!-- Metric cards -->
+    <div class="card-grid" style="margin-top:28px">
+      <div class="metric-card good">
+        <div class="metric-num">76%</div>
+        <div class="metric-label">Overall task success rate</div>
+        <div class="metric-note">Target was ≥ 85%</div>
+      </div>
+      <div class="metric-card warn">
+        <div class="metric-num">2.8 min</div>
+        <div class="metric-label">Average time on task</div>
+        <div class="metric-note">Vs. 1.7 min target</div>
+      </div>
+      <div class="metric-card warn">
+        <div class="metric-num">14</div>
+        <div class="metric-label">Total errors recorded</div>
+        <div class="metric-note">6 critical · 5 moderate · 3 minor</div>
+      </div>
+      <div class="metric-card bad">
+        <div class="metric-num">67.5</div>
+        <div class="metric-label">SUS score (avg. across 5 users)</div>
+        <div class="metric-note">Grade D — "OK" · Target ≥ 80</div>
+      </div>
+    </div>
+
+    <!-- SUS breakdown -->
+    <h3 style="font-size:16px;font-weight:500;margin:28px 0 12px">System Usability Scale (SUS) breakdown</h3>
+    <div class="card">
+      <div style="display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px">
+        <div>
+          <div class="sus-score" style="color:var(--warn)">67.5</div>
+          <div class="sus-grade" style="color:var(--ink3);margin-top:4px">Grade D · "OK" · Marginal acceptability</div>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <table style="margin-bottom:0">
+            <thead><tr><th>Participant</th><th>Score</th><th>Grade</th></tr></thead>
+            <tbody>
+              <tr><td>P1 — Logapriya</td><td><strong>82.5</strong></td><td><span class="badge b-green">B — Good</span></td></tr>
+              <tr><td>P2 — Ravi</td><td><strong>55</strong></td><td><span class="badge b-red">F — Poor</span></td></tr>
+              <tr><td>P3 — Meera</td><td><strong>80</strong></td><td><span class="badge b-green">B — Good</span></td></tr>
+              <tr><td>P4 — Dinesh</td><td><strong>42.5</strong></td><td><span class="badge b-red">F — Worst</span></td></tr>
+              <tr><td>P5 — Aarthi</td><td><strong>77.5</strong></td><td><span class="badge b-amber">C — OK</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--ink3);margin-bottom:8px">SUS scale reference</div>
+      <div class="sus-scale">
+        <div class="sus-seg" style="background:#b5281c;flex:0.5" title="< 51 — Worst"></div>
+        <div class="sus-seg" style="background:#e07030;flex:0.7" title="51–67 — Poor / OK"></div>
+        <div class="sus-seg" style="background:#c77d0e;flex:0.6" title="68–74 — OK"></div>
+        <div class="sus-seg" style="background:#3a8f5b;flex:1.1" title="75–85 — Good"></div>
+        <div class="sus-seg" style="background:#1a5c38;flex:1.1" title="86–100 — Best"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;font-family:'DM Mono',monospace;color:var(--ink4);margin-top:4px">
+        <span>0 — Worst</span><span>51 — Poor</span><span>68 — OK</span><span>75 — Good</span><span>86 — Best</span><span>100</span>
+      </div>
+      <div style="margin-top:12px;height:4px;background:var(--paper3);border-radius:2px;position:relative">
+        <div style="position:absolute;left:67.5%;top:-3px;width:10px;height:10px;border-radius:50%;background:var(--warn);transform:translateX(-50%)" title="67.5 average"></div>
+      </div>
+    </div>
+
+    <!-- Error breakdown -->
+    <h3 style="font-size:16px;font-weight:500;margin:28px 0 12px">Error severity breakdown</h3>
+    <table>
+      <thead>
+        <tr><th>Error</th><th>Task</th><th>Participants</th><th>Severity</th><th>Frequency</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Manual "Analyse" tap not expected after photo</td>
+          <td>T2</td>
+          <td>P1, P2, P4</td>
+          <td><span class="sev s1"><span class="sev-dot"></span>Critical</span></td>
+          <td>3/5</td>
+        </tr>
+        <tr>
+          <td>Health log entry point not found on fish profile</td>
+          <td>T3</td>
+          <td>P2, P4</td>
+          <td><span class="sev s1"><span class="sev-dot"></span>Critical</span></td>
+          <td>2/5</td>
+        </tr>
+        <tr>
+          <td>Export hidden in settings submenu</td>
+          <td>T5</td>
+          <td>P1, P3, P4</td>
+          <td><span class="sev s1"><span class="sev-dot"></span>Critical</span></td>
+          <td>3/5</td>
+        </tr>
+        <tr>
+          <td>Clinical symptom terminology ("lethargy", "lesion")</td>
+          <td>T3</td>
+          <td>P2, P4</td>
+          <td><span class="sev s2"><span class="sev-dot"></span>Moderate</span></td>
+          <td>2/5</td>
+        </tr>
+        <tr>
+          <td>Confidence score % not understood by low-tech users</td>
+          <td>T2</td>
+          <td>P4</td>
+          <td><span class="sev s2"><span class="sev-dot"></span>Moderate</span></td>
+          <td>1/5</td>
+        </tr>
+        <tr>
+          <td>AI suggestion displayed post-save, not live</td>
+          <td>T3</td>
+          <td>P5</td>
+          <td><span class="sev s3"><span class="sev-dot"></span>Minor</span></td>
+          <td>1/5</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 5: FINDINGS ─── -->
+  <section class="section" id="findings">
+    <div class="section-label">05 · Key Findings</div>
+    <div class="section-title">Prioritised Usability Issues</div>
+    <p class="section-sub">Six findings ranked by impact × frequency. Tap any finding to expand the detail, evidence, and root cause analysis.</p>
+
+    <div class="finding open" id="f1">
+      <div class="finding-header" onclick="toggleFinding('f1')">
+        <span class="finding-num">F1</span>
+        <div>
+          <div class="finding-title">Camera flow requires an extra manual step users don't expect</div>
+          <div class="finding-summary">After capturing a photo, users expected instant analysis. The separate "Analyse" button caused confusion and re-scans.</div>
+          <div class="finding-meta">
+            <span class="sev s1"><span class="sev-dot"></span>Critical</span>
+            <span class="badge b-red">3 / 5 users affected</span>
+            <span class="badge b-gray">Task T2</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P1 re-scanned 3 times thinking the first capture failed. P2 took 42 seconds to discover the Analyse button. P4 abandoned the task. Average time was 2 min 14 sec vs. 90-second target.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">The two-step design was a backend latency workaround — the model takes 2–3 seconds to run, so the dev team separated capture from analysis. However, this created an invisible state gap that users filled with "it didn't work."</div></div>
+        <div class="fb-section"><div class="fb-label">Mental model mismatch</div><div class="fb-text">Users compare to Google Lens and iOS Live Text, both of which give instant on-device feedback. The expectation of zero-step analysis is already established by existing tools.</div></div>
+      </div>
+    </div>
+
+    <div class="finding" id="f2">
+      <div class="finding-header" onclick="toggleFinding('f2')">
+        <span class="finding-num">F2</span>
+        <div>
+          <div class="finding-title">Health log entry point is invisible from the fish profile screen</div>
+          <div class="finding-summary">The floating action button on the home screen is the only path to log an observation — but users navigate to the fish profile first.</div>
+          <div class="finding-meta">
+            <span class="sev s1"><span class="sev-dot"></span>Critical</span>
+            <span class="badge b-red">2 / 5 users affected</span>
+            <span class="badge b-gray">Task T3</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P2 said verbatim: "My fish is here, so the log button should be here too." P4 spent 4 minutes on the profile screen before the moderator prompted them to explore elsewhere.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">The mental model is object-centric — users think "I want to log something about this specific fish." The current design is action-centric — the FAB triggers a flow where the fish is selected afterwards. This is a fundamental navigation model mismatch.</div></div>
+      </div>
+    </div>
+
+    <div class="finding" id="f3">
+      <div class="finding-header" onclick="toggleFinding('f3')">
+        <span class="finding-num">F3</span>
+        <div>
+          <div class="finding-title">Data export buried three levels deep in settings</div>
+          <div class="finding-summary">The most critical shared task for farmers and vets has the worst discoverability. 3/5 users couldn't locate it; 1 failed entirely.</div>
+          <div class="finding-meta">
+            <span class="sev s1"><span class="sev-dot"></span>Critical</span>
+            <span class="badge b-red">3 / 5 users affected</span>
+            <span class="badge b-gray">Task T5</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P4 could not complete the task at all (7 min timeout). P1 found export after three attempts. P3 noted the format options were wrong — "My vet doesn't use CSV." Task success rate of 40% is the lowest in the study.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">Export was deprioritised by the development team ("power users only") and placed in settings as a result. But the core use case — sharing data with a veterinarian — is a primary, not advanced, workflow for the farmer persona.</div></div>
+      </div>
+    </div>
+
+    <div class="finding" id="f4">
+      <div class="finding-header" onclick="toggleFinding('f4')">
+        <span class="finding-num">F4</span>
+        <div>
+          <div class="finding-title">Clinical symptom vocabulary excludes lower-literacy users</div>
+          <div class="finding-summary">Tags like "lethargy," "haemorrhaging," and "opercular flaring" were not understood by two participants who knew the symptom but not the term.</div>
+          <div class="finding-meta">
+            <span class="sev s2"><span class="sev-dot"></span>Moderate</span>
+            <span class="badge b-amber">2 / 5 users affected</span>
+            <span class="badge b-gray">Task T3</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P4 said "I know my fish is slow — I don't know what lethargy means." P2 scrolled past relevant tags and selected "other," leaving the AI suggestion less accurate.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">Tag labels were written by the domain expert on the development team (marine biologist). No plain-language review was conducted. The solution is simple: plain label + scientific term in muted text, e.g. "Moving slowly (lethargy)."</div></div>
+      </div>
+    </div>
+
+    <div class="finding" id="f5">
+      <div class="finding-header" onclick="toggleFinding('f5')">
+        <span class="finding-num">F5</span>
+        <div>
+          <div class="finding-title">Confidence percentage not meaningful to non-technical users</div>
+          <div class="finding-summary">"87% confidence" was questioned or misunderstood by lower-tech users; one re-scanned the same fish three times.</div>
+          <div class="finding-meta">
+            <span class="sev s2"><span class="sev-dot"></span>Moderate</span>
+            <span class="badge b-amber">1 / 5 users affected</span>
+            <span class="badge b-gray">Task T2</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P4: "87% — is this good? Should I be worried about the 13%?" Re-scanned twice. The percentage actually dropped to 81% on the third scan (different angle), increasing confusion.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">AI confidence scores are a technical output exposed directly to the user without translation. A plain-language label (Likely / Probable / Uncertain) paired with the score would give context without removing the data for expert users.</div></div>
+      </div>
+    </div>
+
+    <div class="finding" id="f6">
+      <div class="finding-header" onclick="toggleFinding('f6')">
+        <span class="finding-num">F6</span>
+        <div>
+          <div class="finding-title">AI diagnosis shown after save — users expect live feedback</div>
+          <div class="finding-summary">Higher-tech users (P5) expected the AI suggestion to update as they selected symptom tags, not after tapping "Save."</div>
+          <div class="finding-meta">
+            <span class="sev s3"><span class="sev-dot"></span>Minor</span>
+            <span class="badge b-blue">1 / 5 users affected</span>
+            <span class="badge b-gray">Task T3</span>
+          </div>
+        </div>
+        <span class="finding-toggle">+</span>
+      </div>
+      <div class="finding-body">
+        <div class="fb-section"><div class="fb-label">Evidence</div><div class="fb-text">P5 said: "This feels backwards — I expected the diagnosis to update live as I tick boxes, like a form that responds to you." Only 1 participant noted this, but the post-session survey showed 3/5 rated "feedback timing" as a concern.</div></div>
+        <div class="fb-section"><div class="fb-label">Root cause</div><div class="fb-text">Live inference on symptom tag selection is technically feasible — the model is lightweight. This was not prioritised in the first sprint but represents a high-quality improvement with relatively low engineering effort.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 6: RECOMMENDATIONS ─── -->
+  <section class="section" id="recommendations">
+    <div class="section-label">06 · Design Recommendations</div>
+    <div class="section-title">Improvement Proposals</div>
+    <p class="section-sub">Six targeted design changes mapped directly to findings. Each includes the proposed solution, rationale, and estimated implementation effort.</p>
+
+    <div class="rec-grid">
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#e3f5ec">📸</div>
+          <div>
+            <div class="rec-title">Auto-trigger analysis on capture</div>
+            <div class="rec-finding">Addresses F1 · Critical</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Remove the separate "Analyse" button. Trigger analysis automatically 500ms after capture. Display an inline progress indicator (animated ring on the viewfinder) during the 2–3 second processing window — so users know something is happening.</p>
+          <p style="color:var(--ink3)">Also provide a "Retake" option on the result screen rather than requiring users to re-enter the camera flow.</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">Low</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#fdf3dc">📋</div>
+          <div>
+            <div class="rec-title">Add "Log observation" to fish profile</div>
+            <div class="rec-finding">Addresses F2 · Critical</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Add a contextual "Log observation" button directly on each fish profile screen. This creates a second entry point (object-centric) alongside the existing home-screen FAB (action-centric). Pre-populate the fish selector in the log form to reduce steps.</p>
+          <p style="color:var(--ink3)">A sticky "Quick log" banner on the profile that expands inline (without navigation) would be even faster for repeat users.</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">Very low</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#faecea">📤</div>
+          <div>
+            <div class="rec-title">Surface export as a primary action</div>
+            <div class="rec-finding">Addresses F3 · Critical</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Move "Share / Export" out of settings and into the health log history screen as a prominent action button. Add a "Share with vet" preset that generates a PDF summary and opens the native share sheet (WhatsApp, email, etc.).</p>
+          <p style="color:var(--ink3)">Consider a one-tap "Send to vet" button pre-configured with a saved vet contact — this maps directly to the farmer's primary sharing workflow.</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">Medium</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#e8f0f7">🏷️</div>
+          <div>
+            <div class="rec-title">Plain-language symptom tags</div>
+            <div class="rec-finding">Addresses F4 · Moderate</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Rewrite symptom tags with a plain-language primary label, followed by the scientific term in muted 12px text. Example: <em>"Moving slowly"</em> with <em>"Lethargy"</em> below. Additionally, add simple monochrome illustrations to high-frequency tags (colour change, fin damage, swimming pattern).</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">Very low</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#e3f5ec">🐟</div>
+          <div>
+            <div class="rec-title">Translate confidence to plain labels</div>
+            <div class="rec-finding">Addresses F5 · Moderate</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Replace raw confidence percentage as the primary display with a plain-language certainty label: <strong>Confirmed</strong> (≥ 90%), <strong>Likely</strong> (70–89%), <strong>Possible</strong> (50–69%), <strong>Uncertain</strong> (&lt; 50%). Show the exact percentage as a secondary detail for expert users who want it.</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+              <div class="effort-pip"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">Very low</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-top">
+          <div class="rec-icon" style="background:#faeeda">⚡</div>
+          <div>
+            <div class="rec-title">Live AI suggestion as tags are selected</div>
+            <div class="rec-finding">Addresses F6 · Minor</div>
+          </div>
+        </div>
+        <div class="rec-body">
+          <p>Run the lightweight symptom-matching model on every tag selection change, displaying an updating "Probable condition" banner at the bottom of the log form in real time. This reinforces that the system is listening and reduces the feeling that the form is passive.</p>
+          <div class="rec-effort">
+            <span class="effort-label">Effort</span>
+            <div class="effort-bar">
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+              <div class="effort-pip filled"></div>
+            </div>
+            <span style="font-size:11px;color:var(--ink4);font-family:'DM Mono',monospace">High</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- ─── SECTION 7: ROADMAP ─── -->
+  <section class="section" id="roadmap">
+    <div class="section-label">07 · Prioritisation Roadmap</div>
+    <div class="section-title">Impact vs Effort Matrix</div>
+    <p class="section-sub">Four quadrants organise fixes by implementation cost against user impact. Sprint-ready prioritisation for the development team.</p>
+
+    <div class="matrix-grid" style="margin-bottom:28px">
+      <div class="matrix-quad" style="border-top:3px solid var(--accent2)">
+        <div class="mq-title">Quick wins — do now</div>
+        <div class="mq-item">Add "Log observation" to fish profile (F2)</div>
+        <div class="mq-item">Rewrite symptom tags to plain language (F4)</div>
+        <div class="mq-item">Replace % confidence with label (F5)</div>
+      </div>
+      <div class="matrix-quad" style="border-top:3px solid var(--accent)">
+        <div class="mq-title">High impact — plan next sprint</div>
+        <div class="mq-item">Auto-trigger analysis after capture (F1)</div>
+        <div class="mq-item">Surface export as primary action (F3)</div>
+      </div>
+      <div class="matrix-quad" style="border-top:3px solid #b0afa8">
+        <div class="mq-title">Fill-ins — low value, low effort</div>
+        <div class="mq-item">Add "Retake" on result screen</div>
+        <div class="mq-item">Improve empty state copy on alerts screen</div>
+      </div>
+      <div class="matrix-quad" style="border-top:3px solid var(--warn)">
+        <div class="mq-title">Long-term — backlog</div>
+        <div class="mq-item">Live AI suggestion on tag select (F6)</div>
+        <div class="mq-item">One-tap "Send to vet" with saved contacts</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:20px">Recommended iteration timeline</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sprint 1 · Week 1–2</div>
+        <div class="tl-title">Quick wins shipped</div>
+        <div class="tl-desc">Plain-language tags, confidence labels, log button on fish profile. Re-test with P2 and P4 for confirmation.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sprint 2 · Week 3–4</div>
+        <div class="tl-title">Camera flow redesign + export surfaced</div>
+        <div class="tl-desc">Auto-trigger analysis after capture with loading indicator. Export moved to history screen with "Share with vet" preset.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Validation · Week 5</div>
+        <div class="tl-title">Round 2 usability test</div>
+        <div class="tl-desc">Repeat T2, T3, T5 with same participants + 2 new recruits. Target: success rate ≥ 85%, SUS ≥ 78.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">Sprint 3 · Week 6–8</div>
+        <div class="tl-title">Live AI suggestion prototype</div>
+        <div class="tl-desc">Build and A/B test real-time symptom inference. Measure time-on-task reduction in T3.</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--paper2);margin-top:24px">
+      <div style="font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em">Expected outcome after sprint 1–2</div>
+      <div style="display:flex;gap:32px;flex-wrap:wrap">
+        <div><div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent)">≥ 85%</div><div style="font-size:12px;color:var(--ink3)">Task success rate target</div></div>
+        <div><div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent)">≥ 78</div><div style="font-size:12px;color:var(--ink3)">SUS score target</div></div>
+        <div><div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--accent)">≤ 1.7 min</div><div style="font-size:12px;color:var(--ink3)">Avg. time on task target</div></div>
+        <div><div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--warn)">0</div><div style="font-size:12px;color:var(--ink3)">Critical errors target</div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /body-wrap -->
+
+<script>
+  function toggleFinding(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  // Animate bars on scroll
+  const bars = document.querySelectorAll('.bar-fill');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.getAttribute('data-w') || e.target.style.width;
+      }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => {
+    b.setAttribute('data-w', b.style.width);
+    b.style.width = '0';
+    setTimeout(() => observer.observe(b), 100);
+  });
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
